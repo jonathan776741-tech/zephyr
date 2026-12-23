@@ -125,8 +125,7 @@ __subsystem struct buzzer_driver_api {
  *                     until an explicit buzzer_stop() or another
  *                     tone-emitting call.
  *
- * @retval 0       Tone scheduled successfully.
- * @retval -errno  Negative errno code on failure.
+ * @return 0 if tone was scheduled, negative errno value on failure.
  */
 static inline int buzzer_tone(const struct device *dev, uint32_t freq_hz,
 			      uint32_t duration_ms)
@@ -149,9 +148,8 @@ static inline int buzzer_tone(const struct device *dev, uint32_t freq_hz,
  * @param dev      Buzzer device.
  * @param percent  Desired volume, 0 to @ref BUZZER_VOLUME_MAX inclusive.
  *
- * @retval 0        Volume updated successfully.
+ * @return 0 if volume was updated, negative errno value on failure.
  * @retval -EINVAL  @p percent is out of range.
- * @retval -errno   Negative errno code on failure.
  */
 static inline int buzzer_set_volume(const struct device *dev, uint8_t percent)
 {
@@ -173,8 +171,7 @@ static inline int buzzer_set_volume(const struct device *dev, uint8_t percent)
  *                     until an explicit buzzer_stop() or another
  *                     tone-emitting call.
  *
- * @retval 0       Tone scheduled successfully.
- * @retval -errno  Negative errno code on failure.
+ * @return 0 if tone was scheduled, negative errno value on failure.
  */
 static inline int buzzer_beep(const struct device *dev, uint32_t duration_ms)
 {
@@ -188,8 +185,7 @@ static inline int buzzer_beep(const struct device *dev, uint32_t duration_ms)
  *
  * @param dev  Buzzer device.
  *
- * @retval 0       Buzzer stopped.
- * @retval -errno  Negative errno code on failure.
+ * @return 0 if the buzzer stopped, negative errno value on failure.
  */
 static inline int buzzer_stop(const struct device *dev)
 {
